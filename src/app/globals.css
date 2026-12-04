@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -2508,4 +2508,192 @@ body:has(.luxe-home) .site-header a[href="/booking"] { color: #1B1407 !important
 /* Final brand-token correction */
 :root {
   --lx-green: #102A43;
+}
+
+/* ==========================================================
+   BAIG TOURS — FINAL PUBLIC BRAND PALETTE
+   Deep Navy #102A43 | Midnight #0B1F33
+   Glacier #256D85 | Gold #D6B779
+   Light #F7F9FA | Soft Blue #B9DCEB
+   ========================================================== */
+
+:root {
+  --glacier: #256D85;
+  --paper: #F7F9FA;
+  --apricot: #D6B779;
+  --slate: #102A43;
+  --brick: #526575;
+
+  --bg: #F7F9FA;
+  --card: #FFFFFF;
+  --ink: #102A43;
+  --mut: #526575;
+  --line: #DCE6EB;
+
+  --pri: #256D85;
+  --pri-strong: #102A43;
+  --pri-soft: #E8F2F6;
+  --onpri: #FFFFFF;
+
+  --gold: #D6B779;
+  --gold-strong: #B99552;
+  --gold-soft: #F5EEDC;
+
+  --lx-ink: #102A43;
+  --lx-emerald: #102A43;
+  --lx-deep: #0B1F33;
+  --lx-green: #102A43;
+  --lx-night: #0B1F33;
+  --lx-pearl: #F7F9FA;
+  --lx-sage: #B9DCEB;
+  --lx-gold: #D6B779;
+  --lx-gold-soft: #F5EEDC;
+  --lx-gold-deep: #B99552;
+  --lx-gold-gradient: linear-gradient(135deg, #E8D5A8 0%, #D6B779 55%, #B99552 100%);
+
+  --lx-glass-dark: rgba(11, 31, 51, .78);
+  --lx-glass-dark-line: rgba(185, 220, 235, .24);
+}
+
+/* Main site header */
+.bt-head {
+  background: rgba(247, 249, 250, .94);
+  border-bottom-color: rgba(16, 42, 67, .12);
+}
+
+/* Main hero */
+.bt-hero {
+  background-color: #0B1F33;
+  background-image:
+    linear-gradient(100deg, rgba(11, 31, 51, .94) 0%, rgba(16, 42, 67, .72) 52%, rgba(37, 109, 133, .22) 100%),
+    url('/images/hero.jpg'),
+    linear-gradient(135deg, #102A43, #256D85 65%, #0B1F33);
+}
+
+/* Homepage CTA */
+.bt-cta {
+  color: #F7F9FA;
+  background-color: #102A43;
+  background-image:
+    linear-gradient(135deg, rgba(11, 31, 51, .94), rgba(16, 42, 67, .82) 55%, rgba(37, 109, 133, .72)),
+    url('/images/cta.jpg'),
+    linear-gradient(135deg, #0B1F33, #256D85);
+  border-color: rgba(214, 183, 121, .55);
+}
+
+.bt-cta h2 {
+  color: #F7F9FA;
+}
+
+.bt-cta p {
+  color: rgba(247, 249, 250, .86);
+}
+
+/* Footer */
+.bt-foot {
+  background: #0B1F33 !important;
+  color: rgba(247, 249, 250, .82);
+  border-top: 3px solid #D6B779;
+}
+
+.bt-foot h4 {
+  color: #D6B779;
+}
+
+.bt-foot a {
+  color: rgba(247, 249, 250, .82);
+}
+
+.bt-foot a:hover {
+  color: #D6B779;
+}
+
+.bt-foot-bar {
+  border-top-color: rgba(185, 220, 235, .2);
+  color: rgba(247, 249, 250, .62);
+}
+
+/* Luxury homepage hero and image overlays */
+.luxe-hero {
+  background:
+    linear-gradient(180deg, rgba(11, 31, 51, .38), rgba(16, 42, 67, .2) 40%, rgba(11, 31, 51, .82)),
+    url('/images/hero.jpg') center 48% / cover no-repeat,
+    #0B1F33;
+}
+
+.luxe-hero-overlay {
+  background: linear-gradient(90deg, rgba(11, 31, 51, .5), rgba(16, 42, 67, .08) 75%);
+}
+
+.luxe-hero h1 em,
+.luxe-intro h2 em,
+.luxe-section-heading h2 em,
+.luxe-experience h2 em,
+.luxe-final h2 em {
+  color: #D6B779 !important;
+}
+
+/* Search panel */
+.luxe-search {
+  background: rgba(11, 31, 51, .82);
+  border-color: rgba(185, 220, 235, .26);
+}
+
+.luxe-search-label {
+  color: #D6B779;
+}
+
+.luxe-search select option {
+  color: #102A43;
+}
+
+/* Public buttons and links */
+.luxe-button-dark {
+  background: #256D85;
+  color: #FFFFFF;
+}
+
+.luxe-button-dark:hover {
+  background: #102A43;
+  color: #FFFFFF;
+}
+
+.luxe-outline-link {
+  color: #256D85;
+  border-color: rgba(37, 109, 133, .35);
+}
+
+.luxe-outline-link:hover {
+  color: #102A43;
+  border-color: #D6B779;
+}
+
+.luxe-search-button,
+.bt-go {
+  background: #D6B779;
+  color: #0B1F33;
+}
+
+.luxe-search-button:hover,
+.bt-go:hover {
+  background: #B99552;
+  color: #0B1F33;
+}
+
+/* Closing CTA */
+.luxe-final {
+  background:
+    radial-gradient(55% 70% at 50% 100%, rgba(214, 183, 121, .22), transparent 65%),
+    linear-gradient(180deg, rgba(11, 31, 51, .7), rgba(11, 31, 51, .92)),
+    url('/images/cta.jpg') center / cover no-repeat,
+    #0B1F33;
+}
+
+.luxe-final-content {
+  background: rgba(11, 31, 51, .78);
+  border-color: rgba(185, 220, 235, .24);
+}
+
+.luxe-final h2 em {
+  color: #D6B779 !important;
 }
