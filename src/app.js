@@ -8,6 +8,7 @@ import apiRoutes from './routes/index.js';
 import errorHandler from './middlewares/errorHandler.js';
 import AppError from './utils/appError.js';
 const app = express();
+app.set('trust proxy', 1);
 
 app.use(helmet());
 
