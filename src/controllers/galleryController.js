@@ -4,7 +4,7 @@ import pool from '../config/db.js';
 
 export const getGalleryItems = async (req, res, next) => {
   try {
-    const { category, featured } = req.query;
+    const { category } = req.query;
     let conditions = ['is_active = 1'];
     let params = [];
 
@@ -13,12 +13,8 @@ export const getGalleryItems = async (req, res, next) => {
       params.push(category);
     }
 
-    if (featured === 'true' || featured === '1') {
-      conditions.push('is_featured = 1');
-    }
-
     const where = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
-    const sql = `SELECT * FROM gallery_items ${where} ORDER BY is_featured DESC, created_at DESC`;
+    const sql = `SELECT * FROM gallery_items ${where} ORDER BY created_at DESC`;
 
     const [items] = await pool.query(sql, params);
     return ApiResponse.success(res, 200, 'Gallery items retrieved successfully', items);

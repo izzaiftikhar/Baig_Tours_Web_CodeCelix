@@ -1,15 +1,68 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { getTour, getTours } from "@/lib/api";
-import BookingForm from "@/components/BookingForm";
-export const metadata: Metadata = { title: "Book a Tour", description: "Send a booking request for a Baig Tours package." };
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import PageHero from '@/components/PageHero';
+import { getTour, getTours } from '@/lib/api';
+import BookingForm from '@/components/BookingForm';
+
+export const metadata: Metadata = {
+  title: 'Book a Tour',
+  description: 'Send a booking request for a Baig Tours package.',
+};
+
 type Props = { searchParams: { tour?: string } };
+
 export default async function BookingPage({ searchParams }: Props) {
   if (searchParams.tour) {
     const tour = await getTour(searchParams.tour);
-    if (!tour) return <section className="stack"><h1>Tour not found</h1><p>Choose an available tour to start a booking request.</p><Link className="btn" href="/tours">Browse tours</Link></section>;
-    return <section className="stack"><p className="eyebrow">Booking request</p><h1>{tour.title}</h1><p>{tour.duration} · {tour.destination_name}</p><BookingForm tour={tour}/></section>;
+    if (!tour) {
+      return (
+        <div className="bt-empty">
+          <b>That tour was not found.</b>
+          <p>Choose an available journey to start your request.</p>
+          <Link className="bt-go inline" href="/tours">
+            Browse tours
+          </Link>
+        </div>
+      );
+    }
+    return (
+      <>
+        <PageHero image="/images/honeymoon.jpg" title={tour.title}>
+          {tour.duration} in {tour.destination_name}
+        </PageHero>
+        <div className="lx-formwrap">
+          <BookingForm tour={tour} />
+        </div>
+      </>
+    );
   }
+
   const { tours } = await getTours({ limit: 100 });
-  return <section className="stack"><h1>Book a tour</h1><p>Select a tour to open its booking form.</p><div className="grid">{tours.map((tour) => <Link key={tour.id} className="card bd link-card" href={`/booking?tour=${encodeURIComponent(tour.slug)}`}><b>{tour.title}</b><p>{tour.duration} · {tour.destination_name}</p></Link>)}</div>{tours.length === 0 && <p>No tours are currently listed.</p>}</section>;
+  return (
+    <>
+      <PageHero image="/images/honeymoon.jpg" title="Begin your journey.">
+        Choose a tour and send a request. We reply personally to confirm.
+      </PageHero>
+      {tours.length > 0 ? (
+        <div className="lx-picks">
+          {tours.map((tour) => (
+            <Link
+              key={tour.id}
+              className="lx-pick"
+              href={`/booking?tour=${encodeURIComponent(tour.slug)}`}
+            >
+              <strong>{tour.title}</strong>
+              <span>
+                {tour.duration} in {tour.destination_name}
+              </span>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <div className="bt-empty">
+          <b>No tours are listed yet.</b>
+        </div>
+      )}
+    </>
+  );
 }
