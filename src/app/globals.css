@@ -675,7 +675,7 @@ h1, h2, h3, h4 {
   color: white;
   background:
     linear-gradient(180deg, rgba(9, 24, 21, .2), rgba(9, 24, 21, .12) 42%, rgba(9, 24, 21, .68)),
-    url('/images/hero.jpg') center 48% / cover no-repeat,
+    url('/images/hero-mountain-hd.jpg') center 48% / cover no-repeat,
     #263F37;
 }
 
@@ -2134,7 +2134,7 @@ body, .luxe-home { background: var(--lx-pearl); }
 .luxe-hero {
   background:
     linear-gradient(180deg, rgba(7, 32, 28, .35), rgba(7, 32, 28, .15) 40%, rgba(7, 32, 28, .78)),
-    url('/images/hero.jpg') center 48% / cover no-repeat,
+    url('/images/hero-mountain-hd.jpg') center 48% / cover no-repeat,
     var(--lx-ink);
 }
 .luxe-search {
@@ -2617,7 +2617,7 @@ body:has(.luxe-home) .site-header a[href="/booking"] { color: #1B1407 !important
 .luxe-hero {
   background:
     linear-gradient(180deg, rgba(11, 31, 51, .38), rgba(16, 42, 67, .2) 40%, rgba(11, 31, 51, .82)),
-    url('/images/hero.jpg') center 48% / cover no-repeat,
+    url('/images/hero-mountain-hd.jpg') center 48% / cover no-repeat,
     #0B1F33;
 }
 
