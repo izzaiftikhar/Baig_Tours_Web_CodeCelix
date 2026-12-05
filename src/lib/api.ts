@@ -108,12 +108,53 @@ export async function getBlog(slug: string): Promise<PublicBlog | null> {
 }
 
 export async function getSettings(): Promise<SiteSettings> {
-  if (USE_MOCK) return wait(mock.settings);
+  const normalize = (raw: Record<string, unknown>): SiteSettings => {
+    let social: Record<string, string> = {};
+
+    if (typeof raw.social === 'string') {
+      try {
+        social = JSON.parse(raw.social) as Record<string, string>;
+      } catch {
+        social = {};
+      }
+    } else if (raw.social && typeof raw.social === 'object') {
+      social = raw.social as Record<string, string>;
+    }
+
+    const clean = (value: unknown) =>
+      typeof value === 'string' ? value.trim() : '';
+
+    const whatsapp = clean(
+      raw.whatsappNumber ?? raw.whatsapp_number ?? raw.whatsapp
+    ).replace(/\D/g, '');
+
+    return {
+      ...Object.fromEntries(
+        Object.entries(raw).map(([key, value]) => [
+          key,
+          typeof value === 'string' ? value : JSON.stringify(value ?? ''),
+        ])
+      ),
+      whatsapp,
+      phone: clean(raw.phone ?? raw.phone_number),
+      email: clean(raw.email ?? raw.support_email),
+      facebook: clean(social.facebook ?? raw.facebook),
+      instagram: clean(social.instagram ?? raw.instagram),
+      tiktok: clean(social.tiktok ?? raw.tiktok),
+      youtube: clean(social.youtube ?? raw.youtube),
+      twitter: clean(social.twitter ?? raw.twitter),
+    };
+  };
+
+  if (USE_MOCK) return normalize(mock.settings as Record<string, unknown>);
+
   try {
-    const raw = (await request<Record<string, string>>('/settings')).data;
-    const whatsapp = (raw.whatsapp ?? raw.whatsapp_number ?? '').replace(/\D/g, '');
-    return { ...raw, whatsapp, phone: raw.phone ?? raw.phone_number ?? '', email: raw.email ?? raw.support_email ?? '' };
-  } catch (e) { rethrowNextSignal(e); return {}; }
+    const raw = (await request<Record<string, unknown>>('/settings')).data;
+    return normalize(raw);
+  } catch (e) {
+    rethrowNextSignal(e);
+    return {};
+  }
 }
 
 export async function createBooking(input: BookingInput): Promise<PublicBooking> {
@@ -199,3 +240,4 @@ export function clearSession(): void {
   window.localStorage.removeItem(TOKEN_KEY);
   window.localStorage.removeItem(USER_KEY);
 }
+
