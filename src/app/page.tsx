@@ -56,7 +56,7 @@ export default async function Home() {
           <h1 className="luxe-animate luxe-delay-1">
             The world is
             <br />
-            yours to <em>discover.</em>
+            yours to <em>discover</em>
           </h1>
 
           <p className="luxe-hero-copy luxe-animate luxe-delay-2">

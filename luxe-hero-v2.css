@@ -291,3 +291,49 @@ footer:not(main footer) a[href="/"]:not(nav a) * { display: none; }
 .luxe-hero .luxe-button:hover,
 .luxe-search-wrap .luxe-search-button:hover { background: #E3C88F; }
 .luxe-hero .luxe-hero-bottom { color: #B9DCEB; }
+/* ---------- Hero: match approved mockup (forced) ---------- */
+body .luxe-home .luxe-hero .luxe-hero-bg,
+body .luxe-home .luxe-hero .luxe-hero-fg { filter: saturate(.95) brightness(1.1) contrast(1.02) !important; }
+body .luxe-home .luxe-hero .luxe-hero-overlay {
+  background:
+    radial-gradient(ellipse 54% 28% at 50% 50%, rgba(234, 244, 250, .72), rgba(234, 244, 250, 0) 100%),
+    linear-gradient(180deg, rgba(234, 244, 250, 0) 14%, rgba(234, 244, 250, .2) 32%, rgba(234, 244, 250, .2) 58%, rgba(234, 244, 250, 0) 72%),
+    linear-gradient(180deg, rgba(16, 42, 67, .4) 0%, rgba(16, 42, 67, 0) 16%),
+    linear-gradient(180deg, rgba(16, 42, 67, 0) 74%, rgba(16, 42, 67, .75) 100%) !important;
+}
+body .luxe-home .luxe-hero .luxe-eyebrow {
+  display: inline-flex !important;
+  padding: .5rem 1.4rem !important;
+  border: 1px solid #D6B779 !important;
+  border-radius: 999px !important;
+  background: rgba(247, 249, 250, .6) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  color: #256D85 !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+}
+body .luxe-home .luxe-hero .luxe-eyebrow > span { display: none !important; }
+body .luxe-home .luxe-hero h1 {
+  color: #0B1F33 !important;
+  font-weight: 600 !important;
+  text-shadow: 0 0 26px rgba(244, 250, 253, .75) !important;
+}
+body .luxe-home .luxe-hero h1 em { color: #D6B779 !important; text-shadow: 0 1px 2px rgba(11, 31, 51, .35) !important; }
+body .luxe-home .luxe-hero .luxe-hero-copy {
+  color: #102A43 !important;
+  font-weight: 600 !important;
+  text-shadow: 0 0 16px rgba(244, 250, 253, .85) !important;
+}
+body .luxe-home .luxe-hero .luxe-light-link {
+  color: #0B1F33 !important;
+  border-color: #D6B779 !important;
+  text-shadow: 0 0 14px rgba(244, 250, 253, .8) !important;
+}
+body .luxe-home .luxe-hero .luxe-button,
+body .luxe-home .luxe-search-wrap .luxe-search-button {
+  background: #D6B779 !important;
+  color: #0B1F33 !important;
+  box-shadow: 0 10px 26px rgba(160, 124, 63, .3) !important;
+}
+body .luxe-home .luxe-hero .luxe-hero-bottom { color: #EAF4FA !important; }
