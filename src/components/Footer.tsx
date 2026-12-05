@@ -8,9 +8,9 @@ export default async function Footer() {
   const email = String(s.email ?? '').trim();
 
   const socials = [
-    { label: 'Instagram', url: s.instagram },
+    { label: 'Instagram', url: s.instagram || 'https://www.instagram.com/baigtour_pakistan_' },
     { label: 'Facebook', url: s.facebook },
-    { label: 'TikTok', url: s.tiktok },
+    { label: 'TikTok', url: s.tiktok || 'https://www.tiktok.com/@baigtourspakistan1' },
     { label: 'YouTube', url: s.youtube },
     { label: 'X / Twitter', url: s.twitter },
   ].filter((item) => {
@@ -24,7 +24,7 @@ export default async function Footer() {
     <footer className="bt-foot">
       <div className="bt-foot-in">
         <div>
-          <div className="bt-logo light"><i aria-hidden="true" />Baig Tours</div>
+          <Link href="/" className="bt-logo light" aria-label="Baig Tours"><i aria-hidden="true" />Baig Tours</Link>
           <p className="bt-foot-about">
             Group, private, family and honeymoon tours across Pakistan and abroad.
           </p>

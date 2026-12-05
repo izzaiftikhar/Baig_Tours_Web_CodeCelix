@@ -7,6 +7,8 @@ export const metadata: Metadata = { title: 'Contact' };
 
 export default async function ContactPage() {
   const s = await getSettings();
+  const phone = String(s.phone ?? '').trim();
+  const email = String(s.email ?? '').trim();
   return (
     <>
       <PageHero image="/images/swat.jpg" title="Let us plan it with you.">
@@ -19,13 +21,10 @@ export default async function ContactPage() {
         <aside className="lx-contact-card">
           <h2>Reach us directly</h2>
           <p>
-            {s.phone}
-            <br />
-            {s.email}
+            {phone && <a href={`tel:${phone}`}>{phone}</a>}
+            {phone && email && <br />}
+            {email && <a href={`mailto:${email}`}>{email}</a>}
           </p>
-          <a className="luxe-button luxe-button-light" href={`https://wa.me/${s.whatsapp}`}>
-            Chat on WhatsApp <span>↗</span>
-          </a>
         </aside>
       </div>
     </>
