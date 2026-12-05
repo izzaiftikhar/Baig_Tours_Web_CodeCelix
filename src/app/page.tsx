@@ -48,10 +48,6 @@ export default async function Home() {
         <div className="luxe-hero-overlay" />
 
         <div className="luxe-hero-content">
-          <span className="luxe-eyebrow luxe-animate">
-            <span />
-            BAIG TOURS · PRIVATE & CURATED TRAVEL
-          </span>
 
           <h1 className="luxe-animate luxe-delay-1">
             The world is
@@ -65,7 +61,7 @@ export default async function Home() {
           </p>
 
           <div className="luxe-hero-actions luxe-animate luxe-delay-3">
-            <Link href="/tours" className="luxe-button luxe-button-light">
+            <Link href="/tours" className="luxe-button luxe-button-light luxe-hero-explore">
               Explore journeys <span>↗</span>
             </Link>
             <Link href="/about" className="luxe-text-link luxe-light-link">
