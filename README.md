@@ -1,109 +1,87 @@
-# Baig Tours — Full-stack booking platform
+# Baig Tours — Travel & Tourism Platform
 
-Baig Tours is a travel booking and administration platform. The integrated application uses one Next.js frontend and one Express API, backed by MySQL.
+Baig Tours is a full-stack travel and tourism platform designed to help users explore destinations, browse tour packages, and submit booking inquiries. It also includes an administrative interface for managing website content and travel-related operations.
 
-## Technology
+## Features
 
-- **Frontend:** Next.js 14, React 18, TypeScript, Tailwind CSS
-- **Backend:** Node.js 18+, Express 4 (ES modules)
-- **Database:** MySQL 8 / compatible MariaDB, using `mysql2`
-- **Optional services:** Cloudinary for media uploads; SMTP for booking emails
+- Destination and tour browsing
+- Detailed tour information
+- Online booking inquiries
+- Contact and inquiry management
+- Testimonials and travel gallery
+- Administrative dashboard
 
-The original Vite frontend, CommonJS backend, and separate `TourProject` prototype have been retained under `legacy/` for reference. They are not part of the active application or build.
+## Tech Stack
 
-## Project layout
+| Category | Technologies |
+|---|---|
+| Frontend | Next.js 14, React 18, TypeScript |
+| Styling | Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Database | MySQL |
+| Database Driver | mysql2 |
+| Media Management | Cloudinary |
+| Email | Nodemailer / SMTP |
+| Authentication | JWT |
 
-```text
-src/app/                 Next.js App Router pages (public + admin)
-src/components/          Shared React components and admin UI
-src/lib/                 Frontend API client, types, services and demo data
-src/app.js               Express application
-src/controllers/         Express controllers
-src/routes/              Express route definitions
-src/config/              MySQL and Cloudinary configuration
-database/                MySQL schema and seed data
-docs/                    API contract and project documentation
-tests/api/               API smoke tests
-legacy/                  Preserved alternative teammate implementations
+## Deployment
+
+- **Frontend Hosting:** Vercel
+- **Live Website:** https://baig-tours-web-code-celix.vercel.app
+- **Backend:** Express.js API, configured as a separate service
+- **Database:** MySQL
+
+The frontend is deployed on Vercel. The Express API and MySQL database require separate production hosting and configuration.
+
+## Local Setup
+
+**Requirements:** Node.js 18+, npm, and MySQL 8 or compatible MariaDB.
+
+Clone the repository and install dependencies:
+
+```bash
+git clone https://github.com/izzaiftikhar/Baig_Tours_Web_CodeCelix.git
+cd Baig_Tours_Web_CodeCelix
+npm install
 ```
 
-## Requirements
-
-- Node.js 18 or newer (Node.js 20 LTS recommended)
-- npm
-- MySQL 8.0 or compatible MariaDB
-- Cloudinary account only if image/video uploads are required
-- SMTP account only if transactional email is required
-
-## Setup (PowerShell)
-
-1. Install dependencies from the project root:
-
-   ```powershell
-   npm install
-   ```
-
-   This creates a fresh `package-lock.json` for your operating system and Node/npm version.
-
-2. Create the environment file:
-
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-3. Edit `.env` and set the MySQL database name, username, password, a long random `JWT_SECRET`, and any optional Cloudinary/SMTP credentials. Never commit `.env`.
-
-4. Create the database and tables using MySQL Workbench, or run the following from a terminal where the MySQL client is on PATH:
-
-   ```powershell
-   mysql -u root -p < database/schema.sql
-   mysql -u root -p baig_tours_db < database/seed.sql
-   ```
-
-5. Create your own administrator account after the database is ready. Set `ADMIN_NAME`, `ADMIN_EMAIL`, and a unique `ADMIN_PASSWORD` (at least 12 characters) in `.env`, then run:
-
-   ```powershell
-   npm run admin:create
-   ```
-
-6. Start the frontend and API together:
-
-   ```powershell
-   npm run dev
-   ```
-
-   - Frontend: `http://localhost:3000`
-   - API health: `http://localhost:5000/api/v1/health`
-
-   To run them separately, use `npm run dev:web` and `npm run dev:api` in two terminals.
-
-## Verification commands
+Create your environment file:
 
 ```powershell
-npm run typecheck
-npm run test:api
-npm run build
+Copy-Item .env.example .env
 ```
 
-The API health test does not require MySQL. Database-backed routes do require a configured and running database. The production build requires the platform-specific Next.js compiler package to be installed; `npm install` downloads the correct package for your operating system.
+Configure your database credentials and required environment variables in `.env`.
 
-## Environment variables
+Set up the database:
 
-See `.env.example`. The key groups are:
+```bash
+mysql -u root -p < database/schema.sql
+mysql -u root -p baig_tours_db < database/seed.sql
+```
 
-- `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
-- `JWT_SECRET`, `JWT_EXPIRES_IN`
-- `CLIENT_URL`, `PORT`, `NODE_ENV`
-- `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_USE_MOCK`
-- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
-- `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL`
+Start the application:
 
-Set `NEXT_PUBLIC_USE_MOCK=false` when using the real API. For local UI preview only, set it to `true`; the demo login is `admin@baigtours.com` / `Admin@12345`. Demo data is invented and must never be used as real booking/customer information or deployed as live business data. The SQL seed file intentionally inserts no fake tours, reviews, bookings, contact details, or default admin credentials.
+```bash
+npm run dev
+```
 
-## Deployment notes
+- Frontend: `http://localhost:3000`
+- API: `http://localhost:5000/api/v1`
 
-Deploy the Next.js frontend and Express API as separate services (or as separate processes on a platform that supports both). Configure the same production MySQL database for the API, set `CLIENT_URL` to the deployed frontend origin, and set `NEXT_PUBLIC_API_URL` to the deployed API base URL ending in `/api/v1`. Add Cloudinary and SMTP credentials only when those integrations are enabled. Use a unique strong JWT secret and rotate any credentials that may have been present in an earlier shared archive.
+## Available Scripts
 
-## Current implementation boundaries
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the application |
+| `npm run dev:web` | Start the frontend |
+| `npm run dev:api` | Start the backend |
+| `npm run typecheck` | Run TypeScript checks |
+| `npm run test:api` | Run API smoke tests |
+| `npm run build` | Build the frontend |
 
-The public tour catalogue, tour detail, guest booking request, contact inquiry, reviews, gallery, settings, and admin management UI are present. Admin screens originated in more than one teammate implementation; their request/response contracts are not yet fully aligned with every root Express endpoint. In particular, package CRUD, admin notifications, media upload naming, and some booking/customer dashboard fields require an end-to-end database-backed acceptance test before production use. The source is preserved rather than hiding these integration gaps behind fabricated success responses.
+## Project Links
+
+- **Live Website:** https://baig-tours-web-code-celix.vercel.app
+- **GitHub Repository:** https://github.com/izzaiftikhar/Baig_Tours_Web_CodeCelix
+- **Developer:** [Izza Iftikhar](https://github.com/izzaiftikhar)
