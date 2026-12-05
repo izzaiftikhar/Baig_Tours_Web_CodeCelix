@@ -337,3 +337,25 @@ body .luxe-home .luxe-search-wrap .luxe-search-button {
   box-shadow: 0 10px 26px rgba(160, 124, 63, .3) !important;
 }
 body .luxe-home .luxe-hero .luxe-hero-bottom { color: #EAF4FA !important; }
+/* ---------- Hero: slightly dimmer ---------- */
+body .luxe-home .luxe-hero .luxe-hero-bg,
+body .luxe-home .luxe-hero .luxe-hero-fg { filter: saturate(.98) brightness(.97) contrast(1.04) !important; }
+body .luxe-home .luxe-hero .luxe-hero-overlay {
+  background:
+    radial-gradient(ellipse 54% 28% at 50% 50%, rgba(234, 244, 250, .52), rgba(234, 244, 250, 0) 100%),
+    linear-gradient(180deg, rgba(234, 244, 250, 0) 14%, rgba(234, 244, 250, .1) 32%, rgba(234, 244, 250, .1) 58%, rgba(234, 244, 250, 0) 72%),
+    linear-gradient(180deg, rgba(16, 42, 67, .4) 0%, rgba(16, 42, 67, 0) 16%),
+    linear-gradient(180deg, rgba(16, 42, 67, 0) 70%, rgba(16, 42, 67, .8) 100%) !important;
+}
+body .luxe-home .luxe-hero .luxe-hero-word { filter: brightness(.96) drop-shadow(0 10px 40px rgba(7, 32, 28, .25)); }
+/* ---------- Hero: original photo brightness + HD background ---------- */
+body .luxe-home .luxe-hero .luxe-hero-bg { background-image: url('/images/hero-mountain-hd.jpg') !important; }
+body .luxe-home .luxe-hero .luxe-hero-bg,
+body .luxe-home .luxe-hero .luxe-hero-fg { filter: none !important; }
+body .luxe-home .luxe-hero .luxe-hero-overlay {
+  background:
+    radial-gradient(ellipse 54% 28% at 50% 50%, rgba(234, 244, 250, .38), rgba(234, 244, 250, 0) 100%),
+    linear-gradient(180deg, rgba(16, 42, 67, .45) 0%, rgba(16, 42, 67, 0) 22%),
+    linear-gradient(180deg, rgba(16, 42, 67, 0) 42%, rgba(16, 42, 67, .55) 72%, rgba(16, 42, 67, .9) 100%) !important;
+}
+body .luxe-home .luxe-hero .luxe-hero-word { filter: drop-shadow(0 10px 40px rgba(7, 32, 28, .25)) !important; }
